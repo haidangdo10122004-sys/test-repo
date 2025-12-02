@@ -1,0 +1,165 @@
+/* Cài đặt chung cho tất cả các phần tử */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Cài đặt font chữ cho toàn bộ trang */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Phần đầu trang */
+.header {
+    width: 100%;
+    background-color: rgb(61, 63, 61);
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.menu-ul {
+    list-style-type: none;
+    text-align: center;
+    overflow: hidden;
+    background-color: gray;
+    color: #fff;
+}
+.menu-ul > li{
+    height: 40px;
+    width: 300px;
+    line-height: 40px;
+    background-color: gray;
+    color: #fff;
+}
+.menu-ul > li a{
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.menu-ul li a:hover {
+    background: #fff;
+    color: #333;
+}
+
+.menu-ul{
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+
+.menu ul li > .sub-menu {
+    display: none;
+    position: absolute;
+    background-color: aliceblue;
+    list-style-type: none;
+  }
+
+.sub-menu li {
+    height: 40px;
+    width: 300px;
+  }
+
+.menu ul li:hover .sub-menu {
+    display: block;
+  }
+
+.sub-menu li a{
+    text-decoration: none;
+    color: #333;
+}
+
+.sub-menu li a:hover{
+    color: #fff;
+    background-color: #333;
+}
+
+/* Container  */
+.grid-container {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr); /* Tạo 12 cột với kích thước bằng nhau */
+    gap: 10px; /* Khoảng cách giữa các phần tử trong lưới */
+}
+/* Phần tìm kiếm */
+.search-bar {
+    grid-column: 1/4;
+    padding: 20px;
+    text-align: left;
+}
+
+.search-bar input[type="text"] {
+    padding: 5px;
+    width: 60%;
+    border: 1px solid #ddd;
+}
+
+.search-bar input[type="text"]:focus {
+    background-color: #ddd;
+}
+
+.search-bar input[type="submit"] {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    background-color: green;
+    color: #fff;
+    cursor: pointer;
+}
+/* Phần nội dung chính */
+.main-content {
+    grid-column: 4 / 13; /* Chiếm toàn bộ chiều rộng */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Khoảng cách giữa các phần tử trong nội dung chính */
+}
+
+/* Các hộp nội dung */
+.box-1 {
+    flex-grow: 1; /* Phần tử sẽ mở rộng để lấp đầy không gian còn lại */
+    flex-shrink: 1; /* Phần tử sẽ thu nhỏ nếu cần thiết */
+    flex-basis: 20%; /* Kích thước cơ bản của phần tử là 30% chiều rộng của container */
+    padding: 10px;
+    text-align: center;
+    border: 2px solid black;
+}
+
+
+/* Hình ảnh trong các hộp */
+.box-1 img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Phần chân trang */
+.footer {
+    background-color: rgba(86, 63, 63, 0.039);
+    color: rgb(61, 63, 61);
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Quy tắc cho màn hình nhỏ */
+@media only screen and (max-width: 768px) {
+    .menu-ul {
+        flex-direction: column; /* Đổi menu thành cột trên màn hình nhỏ */
+    }
+
+    .search-bar {
+        grid-column: 1 / -1; /* Chiếm toàn bộ chiều rộng trong lưới */
+        display: flex; /* Sử dụng Flexbox để căn chỉnh các phần tử trên một hàng */
+        align-items: center; /* Căn giữa các phần tử theo chiều dọc */
+        gap: 10px; /* Khoảng cách giữa ô tìm kiếm và nút tìm */
+    }
+
+    .main-content {
+        grid-column: 1 / 13; /* Cach2: Nội dung chính chiếm toàn bộ chiều rộng */
+    }
+
+    .box-1 {
+        flex: 1 1 45%; /* Hộp chiếm 45% chiều rộng trên màn hình nhỏ */
+    }
+}
